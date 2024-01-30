@@ -11,7 +11,6 @@ The codes provided are tested in Python 3.6.7, however, it should work with any 
 | --------------------------------- | ------------  |
 | [NumPy](https://numpy.org/)       | 1.19.2        |
 | [Astropy](https://www.astropy.org/)       | 4.1        |
-| [Astropy](https://www.astropy.org/)       | 4.1        |
 | [astrodendro](https://dendrograms.readthedocs.io/en/stable/)       | 0.2.0        |
 | [Numba](https://numba.pydata.org/)       | 0.53.1        |
 | [tqdm](https://tqdm.github.io/)       | 4.62.3        |
