@@ -2,6 +2,7 @@
 
 fill_im_hole(image)
 
+```
 Fill the NaN values inside an image with the median value of the image.
 If the image is full of NaN, fill the image with 0 only.
 
@@ -13,11 +14,12 @@ If the image is full of NaN, fill the image with 0 only.
   
 		* fill_image (ndarray(dtype=float)): A 2D array with NaN values replaced by
 						`the overall background signal.
-      
-========================================================================================
+```
+***
 
 patch_gen(image, wcs, patch_size=512, patch_shift=480, orig_offset=60)
 
+```
 Divide an image from a fits file into patches with respect to its wcs.
 
 Args:
@@ -38,11 +40,13 @@ Returns:
 						astropy object from which you can get attributes
 						such as data (patches[i].data)
 						or wcs (patches[i].wcs).
+```
 
-========================================================================================
+***
 
 crea_dendrogram(fits_file, delta, promt=False)
 
+```
 Generate dendrograms and catalogs from a FITS file using the AstroDendro package.
     
 Args:
@@ -62,13 +66,16 @@ Args:
 Returns:
 
 	* None.
+```
 
-========================================================================================
+***
+***
 
 # coor_cat.py
 
 Rexcl(flux, P1, R1, P2, R2)
 
+```
 Rejection radius function:
 Around bright sources, we often find artifacts due to interferometry.
 To reject those artifacts, we defined a radius that is a function of
@@ -93,11 +100,13 @@ Args:
 Returns:
 
 	* float: Rejection radius calculated based on the input parameters.
+```
 
-========================================================================================
+***
 
 clean_cat(name_file, res, R1, P1, R2, P2, survey)
 
+```
 Clean the catalog by removing overlapping sources, detected artifacts, and sources with low significance.
 All the removed sources are returned and to be tested with IR/optical counterparts.
 
@@ -130,11 +139,13 @@ Returns:
 	* final_data (numpy.ndarray): Cleaned catalog data containing sources.
 
 	* final_ttsc (numpy.ndarray): Excluded sources to be matched with optical/IR counterparts.
+```
 
-========================================================================================
+***
 
 check_overlap(file1, file2)
 
+```
 Check if two FITS files have spatial overlap.
 
 Args:
@@ -151,11 +162,13 @@ This function checks whether two FITS files have spatial overlap. It computes
 the diagonal distance of the images and compares it with the separation between
 their central coordinates. If the separation is less than or equal to the diagonal
 distance, it indicates that the images overlap.
+```
 
-========================================================================================
+***
 
 get_overlap_sources(cat, field_fits)
 
+```
 Extract sources from a catalog that overlap and do not overlap with a field.
 
 Args:
@@ -173,11 +186,13 @@ This function extracts sources from a catalog based on whether they overlap with
 a specified field represented by a FITS file. It calculates the diagonal distance
 of the field and compares it with the separation between the center of the field
 and the positions of sources in the catalog.
+```
 
-========================================================================================
+***
 
 clean_overlap(data, res, R1, P1, R2, P2, survey)
 
+```
 Clean a catalog by removing multiple detections and excluding artifacts
 around bright sources based on spatial overlap.
 This function has the same process as "clean_cat" but is 
@@ -204,11 +219,13 @@ Args:
 Returns:
 
 	* numpy.ndarray: Cleaned catalog containing sources that pass the cleaning criteria.
+```
 
-========================================================================================
+***
 
 third_NMS(cat, reject, col=2)
 
+```
 Perform third non-maximum suppression (NMS) on the catalog to remove nearby duplicate sources.
 
 Args:
@@ -224,12 +241,16 @@ Args:
 Returns:
 
 	* numpy.ndarray: Catalog data after third NMS.
+```
 
+***
+***
 
 # CrossMatch.py
 
 match_coord(cat2cross, refcoord, sep)
 
+```
 Perform coordinate matching between two catalogs.
 
 Args:
@@ -248,11 +269,13 @@ This function performs coordinate matching between two catalogs using the Havers
 It compares the celestial coordinates of sources in 'cat2cross' with the coordinates in 'refcoord'.
 If the separation between a source in 'cat2cross' and any source in 'refcoord' is within the specified
 separation threshold ('sep'), the indices of the matched sources in 'cat2cross' and 'refcoord' are returned.
+```
 
-========================================================================================
+***
 
 NN_Xmatch(cat_test, cat_ref, maxsep, colRA_test, colDec_test, colRA_ref, colDec_ref, sort_test_by="")
 
+```
 Perform nearest-neighbor cross-matching between two catalogs.
 
 Args:
@@ -280,3 +303,6 @@ Returns:
 This function performs nearest-neighbor cross-matching between a catalog and a reference catalog.
 The catalogs are assumed to be Astropy Tables, and the matching is done based on Right Ascension (RA) and Declination (Dec).
 The 'maxsep' parameter specifies the maximum separation allowed for a match.
+```
+
+***
