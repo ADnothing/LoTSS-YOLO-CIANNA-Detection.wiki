@@ -43,30 +43,25 @@ Returns:
 
 crea_dendrogram(fits_file, delta, promt=False)
 
-Generate dendrograms and catalogs from a fits file using the library astrodendro.
-(C.f. https://dendrograms.readthedocs.io/en/stable/)
-
+Generate dendrograms and catalogs from a FITS file using the AstroDendro package.
+    
 Args:
-
-	* fits_file (str): Path to the fits file.
- 
-	* delta (float): Parameter from the astrodendro package. Step between iterations of the detection.
- 
-	* prompt (bool, optional, default: False): If True, prompt info.
+	* fits_file (str): Path to the FITS file.
+	* params (tuple): Tuple containing parameters for dendrogram computation:
+		- res (float): Resolution of the instrument.
+		- delta (float): Parameter from the AstroDendro package. Step between iterations of the detection.
+		- R1 (float): Parameter for cleaning the catalog.
+		- P1 (float): Parameter for cleaning the catalog.
+		- R2 (float): Parameter for cleaning the catalog.
+		- P2 (float): Parameter for cleaning the catalog.
+	* p (int, optional): Percentile value for minimum pixel value taken for detection. The default is 85.
 
 Returns:
-
 	* None.
 
 ========================================================================================
 
 # coor_cat.py
-
-update_progress(progress)
-
-Function to update the progress bar in the console.
-
-========================================================================================
 
 Rexcl(flux, P1, R1, P2, R2)
 
@@ -85,11 +80,11 @@ Args:
  
 	* P1 (float): Typical low integrated flux (sources with no artifacts).
  
-	* R1 (float): Typical radius of exclusion for the low integrated flux.
+	* R1 (float): Typical exclusion radius for the low integrated flux.
  
 	* P2 (float): Typical high integrated flux (sources with a lot of artifacts).
  
-	* R2 (float): Typical radius of exclusion for high integrated flux sources.
+	* R2 (float): Typical exclusion radius for high integrated flux sources.
 
 Returns:
 
@@ -99,37 +94,28 @@ Returns:
 
 clean_cat(name_file, res, R1, P1, R2, P2, survey)
 
-Clean the catalog generated with crea_dendrogram to suppress multiple detections
-as well as supposedly false detections.
-This process results in the writing of 2 files:
-
-	- The cleaned catalog of a field (overwriting the input file).
- 
-	- The "To Test Sources Catalog" (TTSC) contains all rejected sources that could be True detections.
-		
-The name of the TTSC is: TTSC_{survey}.txt
+Clean the catalog by removing overlapping sources, detected artifacts, and sources with low significance.
+All the removed sources are returned and to be tested with IR/optical counterparts.
 
 Args:
-
-	* name_file (str): File path of the catalog generated with crea_dendrogram.
- 
+	* data (numpy.ndarray): Array containing catalog data, with columns representing:
+		- Column 0: Right Ascension (RA) in degrees
+		- Column 1: Declination (DEC) in degrees
+		- Column 2: Flux of the source
+		- Column 3: Surface flux density
+		- Column 4: Major axis of the source
+		- Column 5: Minor axis of the source
+		- Column 6: Position angle of the source
+	* min_val (float): Minimum pixel value for detection.
 	* res (float): Resolution of the instrument.
- 
-	* R1 (float): Parameter R1 for rejection radius calculation.
- 
-	* P1 (float): Parameter P1 for rejection radius calculation.
- 
-	* R2 (float): Parameter R2 for rejection radius calculation.
- 
-	* P2 (float): Parameter P2 for rejection radius calculation.
- 
-	* survey (str): Name of the survey.
+	* R1 (float): Parameter for cleaning the catalog.
+	* P1 (float): Parameter for cleaning the catalog.
+	* R2 (float): Parameter for cleaning the catalog.
+	* P2 (float): Parameter for cleaning the catalog.
 
 Returns:
-
-	* None.
-
-Information about the number of sources cleaned and sources to test are printed at the end.
+	* final_data (numpy.ndarray): Cleaned catalog data containing sources.
+	* final_ttsc (numpy.ndarray): Excluded sources to be matched with optical/IR counterparts.
 
 ========================================================================================
 
@@ -207,17 +193,18 @@ Returns:
 
 ========================================================================================
 
-flux_NMS(cat, reject)
+third_NMS(cat, reject, col=2)
 
-Perform a Non-Maximum Suppression (NMS) process on a catalog.
-The parameter taken into account for the suppression is the integrated flux of the sources.
+Perform third non-maximum suppression (NMS) on the catalog to remove nearby duplicate sources.
 
 Args:
-	* cat (numpy.ndarray): Input catalog containing source information.
-	* reject (float): Separation threshold for exclusion.
+	* cat (numpy.ndarray): Array containing catalog data.
+	* reject (float): Threshold distance to reject nearby sources, in arcseconds.
+	* col (int, optional): Index of the column representing the significance of sources. The default is 2.
+				If col=-1, don't sort the catalog.
 
 Returns:
-	* numpy.ndarray: Catalog after the Third NMS process.
+	* numpy.ndarray: Catalog data after third NMS.
 
 # CrossMatch.py
 
@@ -272,4 +259,4 @@ Returns:
 
 This function performs nearest-neighbor cross-matching between a catalog and a reference catalog.
 The catalogs are assumed to be Astropy Tables, and the matching is done based on Right Ascension (RA) and Declination (Dec).
-The maximum separation allowed for a match is specified by the 'maxsep' parameter.
+The 'maxsep' parameter specifies the maximum separation allowed for a match.
