@@ -1,6 +1,8 @@
 # make_cat.py
 
+```python
 fill_im_hole(image)
+```
 
 ```
 Fill the NaN values inside an image with the median value of the image.
@@ -17,7 +19,9 @@ If the image is full of NaN, fill the image with 0 only.
 ```
 ***
 
+```python
 patch_gen(image, wcs, patch_size=512, patch_shift=480, orig_offset=60)
+```
 
 ```
 Divide an image from a fits file into patches with respect to its wcs.
@@ -43,8 +47,9 @@ Returns:
 ```
 
 ***
-
+```python
 crea_dendrogram(fits_file, delta, promt=False)
+```
 
 ```
 Generate dendrograms and catalogs from a FITS file using the AstroDendro package.
@@ -72,8 +77,9 @@ Returns:
 ***
 
 # coor_cat.py
-
+```python
 Rexcl(flux, P1, R1, P2, R2)
+```
 
 ```
 Rejection radius function:
@@ -103,8 +109,9 @@ Returns:
 ```
 
 ***
-
+```python
 clean_cat(name_file, res, R1, P1, R2, P2, survey)
+```
 
 ```
 Clean the catalog by removing overlapping sources, detected artifacts, and sources with low significance.
@@ -142,8 +149,9 @@ Returns:
 ```
 
 ***
-
+```python
 check_overlap(file1, file2)
+```
 
 ```
 Check if two FITS files have spatial overlap.
@@ -165,8 +173,9 @@ distance, it indicates that the images overlap.
 ```
 
 ***
-
+```python
 get_overlap_sources(cat, field_fits)
+```
 
 ```
 Extract sources from a catalog that overlap and do not overlap with a field.
@@ -189,8 +198,9 @@ and the positions of sources in the catalog.
 ```
 
 ***
-
+```python
 clean_overlap(data, res, R1, P1, R2, P2, survey)
+```
 
 ```
 Clean a catalog by removing multiple detections and excluding artifacts
@@ -222,8 +232,9 @@ Returns:
 ```
 
 ***
-
+```python
 third_NMS(cat, reject, col=2)
+```
 
 ```
 Perform third non-maximum suppression (NMS) on the catalog to remove nearby duplicate sources.
@@ -247,8 +258,9 @@ Returns:
 ***
 
 # CrossMatch.py
-
+```python
 match_coord(cat2cross, refcoord, sep)
+```
 
 ```
 Perform coordinate matching between two catalogs.
@@ -272,8 +284,9 @@ separation threshold ('sep'), the indices of the matched sources in 'cat2cross' 
 ```
 
 ***
-
+```python
 NN_Xmatch(cat_test, cat_ref, maxsep, colRA_test, colDec_test, colRA_ref, colDec_ref, sort_test_by="")
+```
 
 ```
 Perform nearest-neighbor cross-matching between two catalogs.
