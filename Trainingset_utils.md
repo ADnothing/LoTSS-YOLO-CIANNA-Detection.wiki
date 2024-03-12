@@ -46,7 +46,9 @@ crea_dendrogram(fits_file, delta, promt=False)
 Generate dendrograms and catalogs from a FITS file using the AstroDendro package.
     
 Args:
+
 	* fits_file (str): Path to the FITS file.
+
 	* params (tuple): Tuple containing parameters for dendrogram computation:
 		- res (float): Resolution of the instrument.
 		- delta (float): Parameter from the AstroDendro package. Step between iterations of the detection.
@@ -54,9 +56,11 @@ Args:
 		- P1 (float): Parameter for cleaning the catalog.
 		- R2 (float): Parameter for cleaning the catalog.
 		- P2 (float): Parameter for cleaning the catalog.
+
 	* p (int, optional): Percentile value for minimum pixel value taken for detection. The default is 85.
 
 Returns:
+
 	* None.
 
 ========================================================================================
@@ -98,6 +102,7 @@ Clean the catalog by removing overlapping sources, detected artifacts, and sourc
 All the removed sources are returned and to be tested with IR/optical counterparts.
 
 Args:
+
 	* data (numpy.ndarray): Array containing catalog data, with columns representing:
 		- Column 0: Right Ascension (RA) in degrees
 		- Column 1: Declination (DEC) in degrees
@@ -106,15 +111,24 @@ Args:
 		- Column 4: Major axis of the source
 		- Column 5: Minor axis of the source
 		- Column 6: Position angle of the source
+
 	* min_val (float): Minimum pixel value for detection.
+
 	* res (float): Resolution of the instrument.
+
 	* R1 (float): Parameter for cleaning the catalog.
+
 	* P1 (float): Parameter for cleaning the catalog.
+
 	* R2 (float): Parameter for cleaning the catalog.
+
 	* P2 (float): Parameter for cleaning the catalog.
 
+
 Returns:
+
 	* final_data (numpy.ndarray): Cleaned catalog data containing sources.
+
 	* final_ttsc (numpy.ndarray): Excluded sources to be matched with optical/IR counterparts.
 
 ========================================================================================
@@ -198,13 +212,19 @@ third_NMS(cat, reject, col=2)
 Perform third non-maximum suppression (NMS) on the catalog to remove nearby duplicate sources.
 
 Args:
+
 	* cat (numpy.ndarray): Array containing catalog data.
+
 	* reject (float): Threshold distance to reject nearby sources, in arcseconds.
+
 	* col (int, optional): Index of the column representing the significance of sources. The default is 2.
 				If col=-1, don't sort the catalog.
 
+
 Returns:
+
 	* numpy.ndarray: Catalog data after third NMS.
+
 
 # CrossMatch.py
 
