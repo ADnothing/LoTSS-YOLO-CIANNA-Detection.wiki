@@ -2,17 +2,17 @@
 
 fill_im_hole(image)
 
-Fill the NaN values inside an image with the median value of the image.
-If the image is full of NaN, fill the image with 0 only.
+`Fill the NaN values inside an image with the median value of the image.`
+`If the image is full of NaN, fill the image with 0 only.`
 
-  Args:
+  `Args:`
   
-		* image (ndarray(dtype=float)): A 2D array of flux/beam values.
+		`* image (ndarray(dtype=float)): A 2D array of flux/beam values.`
 
-  Returns:
+  `Returns:`
   
-		* fill_image (ndarray(dtype=float)): A 2D array with NaN values replaced by
-						the overall background signal.
+		`* fill_image (ndarray(dtype=float)): A 2D array with NaN values replaced by`
+						`the overall background signal.`
       
 ========================================================================================
 
